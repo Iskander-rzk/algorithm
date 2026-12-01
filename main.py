@@ -75,9 +75,18 @@ class Solution:
         curr.next = list1 or list2
         return num.next
 
+    def removeDuplicates(self, nums: list[int]) -> int:
+        n = 1
+        for i in range(1, len(nums)):
+            if nums[i] != nums[i - 1]:
+                nums[n] = nums[i]
+                n += 1
+
+        return n
+
 
 
 
 
 s = Solution()
-print(s.mergeTwoLists([1,3, 6], [2, 4]))
+print(s.removeDuplicates([0,0,1,1,1,2,2,3,3,4]))
