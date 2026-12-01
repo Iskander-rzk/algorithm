@@ -1,4 +1,8 @@
+class ListNode:
 
+    def __init__(self, val=0, next=None):
+        self.val = val
+        self.next = next
 
 
 class Solution:
@@ -47,9 +51,33 @@ class Solution:
         return max_n
 
 
+    def findMedianSortedArrays(self, nums1: list[int], nums2: list[int]) -> float:
+        c = nums1 + nums2
+        c.sort()
+        n = len(c) // 2
+        if len(c) % 2 == 0:
+            return (c[n] + c[n-1]) / 2
+        else:
+            return c[n]
+
+    def mergeTwoLists(self, list1: ListNode | None, list2: ListNode | None) -> ListNode | None:
+        num = ListNode(0)
+        curr = num
+        while list1 is not None and list2 is not None:
+            if list1.val <= list2.val:
+                newNode = ListNode(list1.val)
+                list1 = list1.next
+            else:
+                newNode = ListNode(list2.val)
+                list2 = list2.next
+            curr.next = newNode
+            curr = curr.next
+        curr.next = list1 or list2
+        return num.next
+
 
 
 
 
 s = Solution()
-print(s.lengthOfLongestSubstring("tmmzuxt"))
+print(s.mergeTwoLists([1,3, 6], [2, 4]))
