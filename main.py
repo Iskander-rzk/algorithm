@@ -34,6 +34,22 @@ class Solution:
             return False
         return True
 
+    def lengthOfLongestSubstring(self, s: str) -> int:
+        max_n = 0
+        l = 0
+        a = []
+        for i in range(len(s)):
+            while s[i] in a:
+                a.pop(0)
+            a.append(s[i])
+            max_n = max(len(a), max_n)
+
+        return max_n
+
+
+
+
+
 
 s = Solution()
-print(s.isValid("({}"))
+print(s.lengthOfLongestSubstring("tmmzuxt"))
