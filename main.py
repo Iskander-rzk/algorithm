@@ -84,9 +84,23 @@ class Solution:
 
         return n
 
+    def removeElement(self, nums: list[int], val: int) -> int:
+        n = 0
+        for i in range(len(nums)):
+            if nums[i] != val:
+                nums[n] = nums[i]
+                n += 1
 
+        return n
+
+    def strStr(self, haystack: str, needle: str) -> int:
+        for i in range(len(haystack)):
+            if i+len(needle) <= len(haystack) and haystack[i:i+len(needle)] == needle:
+                return i
+
+        return -1
 
 
 
 s = Solution()
-print(s.removeDuplicates([0,0,1,1,1,2,2,3,3,4]))
+print(s.strStr("sadbutsad", "sada"))
